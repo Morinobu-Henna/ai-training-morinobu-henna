@@ -100,6 +100,24 @@ Hello, Taro
 **以下は受講者が記入してください**
 
 - 追加で確認した入力例：
+＃　python -m day01.app --name "Taro"　を入力で
+    INFO name=Taro repeat=1 format=text
+    Hello, Taro
+    が出力されることを確認
+
+＃　python -m day01.app --name "Taro" --repeat 3　を入力で
+    INFO name=Taro repeat=3 format=text
+    Hello, Taro
+    Hello, Taro
+    Hello, Taro
+    が出力されることを確認
+
+＃　python -m day01.app --name "Taro" --repeat 2 --format json　を入力で
+    INFO name=Taro repeat=2 format=json
+    {"name": "Taro", "repeat": 2, "outputs": ["Hello, Taro", "Hello, Taro"]}
+    が出力されることを確認
+
+
 - 発生したエラーと対処：
 
 ## 提出物

@@ -133,9 +133,9 @@ python -m day02.app --prompt "短い俳句を作ってください" --temperatur
 
 ## Bedrock確認
 
-- モデル：
-- リージョン：
-- 主要パラメータ：
+- モデル：apac.anthropic.claude-3-5-sonnet-20241022-v2:0
+- リージョン：ap-northeast-1
+- 主要パラメータ：temperature=0.8 max-tokens=100 timeout-sec=30
 
 ## リサーチメモ（任意）
 
