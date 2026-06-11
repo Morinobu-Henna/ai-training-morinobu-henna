@@ -20,6 +20,37 @@ def _validate_args(args: argparse.Namespace) -> None:
 
 
 def run_chain(text: str) -> str:
+    from datetime import date
+    from langchain_core.tools import tool
+    from langchain_aws import ChatBedrockConverse
+
+    @tool
+    def today() -> str:
+        """今日の日付を取得する"""
+        logging.info("today tool called")
+        return date.today().isoformat()
+
+    llm = ChatBedrockConverse(
+        model="apac.anthropic.claude-3-5-sonnet-20241022-v2:0",
+        region_name="ap-northeast-1",
+    )
+
+    llm_with_tools = llm.bind_tools([today])
+
+    response = llm_with_tools.invoke(text)
+
+    # ツール呼び出しがある場合
+    if response.tool_calls:
+        tool_call = response.tool_calls[0]
+
+        if tool_call["name"] != "today":
+            raise ValueError("unknown tool")
+
+        result = today.invoke({})
+
+        return f"今日は{result}です。"
+
+    return response.content
     """LangChain + Tool calling を使って回答（文字列）を返します。
 
     この関数を実装すると、`python -m day04.app --text ...` が動くようになります。
