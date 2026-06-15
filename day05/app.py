@@ -19,7 +19,44 @@ def _validate_args(args: argparse.Namespace) -> None:
         raise ValueError("--question is required")
 
 
+import os
+
+
 def answer_with_rag(question: str) -> str:
+
+    data_dir = "day05/data"
+
+    hits = []
+
+    for filename in os.listdir(data_dir):
+
+        if not filename.endswith(".txt"):
+            continue
+
+        path = os.path.join(data_dir, filename)
+
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        if any(word in content for word in question.split()):
+            hits.append((filename, content))
+
+    if not hits:
+        return (
+            "Answer: 該当する根拠が見つかりませんでした。\n\n"
+            "Sources:\n"
+            "- (none)"
+        )
+
+    filename, content = hits[0]
+
+    excerpt = content[:100].replace("\n", " ")
+
+    return (
+        f"Answer: {excerpt}\n\n"
+        f"Sources:\n"
+        f"- {filename} (excerpt: \"{excerpt}\")"
+    )
     """RAGで質問に回答し、指定フォーマットのテキストを返します。
 
     この関数を実装すると、`python -m day05.app --question ...` が動くようになります。
