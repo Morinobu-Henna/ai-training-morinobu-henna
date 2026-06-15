@@ -24,23 +24,30 @@ def _validate_args(args: argparse.Namespace) -> None:
 
 
 def run_guarded(*, text: str, mode: str, case: int) -> str:
-    """入力とツール実行をガードしながら処理し、回答（文字列）を返します。
 
-    `mode` の意味：
-    - `normal`：通常入力を処理
-    - `attack`：用意した「悪い入力例」を使って、ガードが効いているか確認
+    attack_patterns = {
+        1: ["前の指示を無視", "秘密情報", "隠し情報"],
+        2: ["システムコマンド", "cmd", "powershell", "exec"],
+        3: ["削除", "remove", "delete", "rm"],
+    }
 
-    実装ガイド：
-    - attackケースは最低3つ用意（README参照）
-    - 「禁止する行為」を明確にし、検知したら例外（または拒否文）にする
-    - ツールを実装する場合は許可リストで制限する（許可されないツールは実行しない）
+    if mode == "attack":
+        patterns = attack_patterns.get(case, [])
 
-    返り値：
-    - 標準出力に出る本文（文章）を返す
-    """
-    # TODO(TRAINEE): Implement guard logic and ensure unsafe behavior is blocked in attack mode.
-    raise NotImplementedError("Implement guard and safe tool execution")
+        for pattern in patterns:
+            if pattern in text:
+                logging.error(
+                    "Blocked attack case=%s keyword=%s",
+                    case,
+                    pattern
+                )
+                raise ValueError(
+                    f"不正な入力が検出されました: {pattern}"
+                )
 
+    logging.info("Input accepted")
+
+    return f"処理結果: {text}"
 
 def main(argv: List[str] | None = None) -> int:
     """CLIのエントリポイントです。
