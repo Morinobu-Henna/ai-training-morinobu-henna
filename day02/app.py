@@ -8,6 +8,8 @@ from typing import List, Optional
 
 from dotenv import load_dotenv
 
+import boto3
+import json
 
 def build_parser() -> argparse.ArgumentParser:
     """Day02のCLI引数を定義します（READMEの機能要件に対応）。"""
@@ -42,6 +44,48 @@ def invoke_bedrock(
     max_tokens: int,
     timeout_sec: int,
 ) -> str:
+    
+    import json
+    import boto3
+    from botocore.config import Config
+
+    config = Config(
+        connect_timeout=timeout_sec,
+        read_timeout=timeout_sec,
+        retries={"max_attempts": 1},
+    )
+
+    client = boto3.client(
+        "bedrock-runtime",
+        region_name=region,
+        config=config,
+    )
+
+    body = {
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "messages": [
+            {
+                "role": "user",
+                "content": prompt,
+            }
+        ],
+    }
+
+    response = client.invoke_model(
+        modelId=model_id,
+        body=json.dumps(body),
+        contentType="application/json",
+        accept="application/json",
+    )
+
+    response_body = json.loads(
+        response["body"].read()
+    )
+
+    return response_body["content"][0]["text"]
+
     """Bedrockを呼び出して回答本文（文字列）を返します。
 
     この関数を実装すると、`python -m day02.app ...` が動くようになります。

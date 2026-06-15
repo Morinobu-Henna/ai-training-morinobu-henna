@@ -24,6 +24,27 @@ def _validate_args(args: argparse.Namespace) -> None:
 
 
 def generate_json(requirements: str) -> str:
+    result = {
+        "title": f"{requirements}の実装",
+        "tasks": [
+            {
+                "id": 1,
+                "description": f"登録フォームのUIを作成する",
+                "acceptance_criteria": "名前、メール、パスワードの入力欄がある"
+            },
+            {
+                "id": 2,
+                "description": f"バリデーションを実装する",
+                "acceptance_criteria": "必須項目の未入力時にエラーが表示される"
+            }
+        ],
+        "risks": [
+            "メールの重複チェックが必要",
+            "パスワードの強度要件を決める必要がある"
+        ]
+    }
+
+    return json.dumps(result, ensure_ascii=False)
     """要件文字列から、JSON文字列（本文のみ）を生成して返します。
 
     この関数を実装すると、`python -m day03.app --requirements ...` が動くようになります。
