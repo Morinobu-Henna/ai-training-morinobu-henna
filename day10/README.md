@@ -87,6 +87,11 @@ streamlit run final/chat_ui.py
 ## セルフレビュー
 
 - `self-review-checklist.md` の該当項目：
+  起動手順どおりに動く
+  final.agent.run_agent() を呼び出す導線がある
+  出力に根拠（Sources）が含まれる
+  エラー時に明確なメッセージが表示される
+  最小フロー（入力→検索→回答→出典表示）が動作する
 
 最低限、以下を満たしていること。
 
@@ -97,4 +102,23 @@ streamlit run final/chat_ui.py
 ## 最終課題の進捗
 
 - できたこと：
+    Day10のCLI実装
+    final.agent.run_agent() の呼び出し実装
+    Day02のBedrockを利用した回答生成
+    Day03のJSON構造化出力
+    Day05のRAG検索機能との連携
+    Day06のガードレール実装
+    Day07の分類処理実装
+    Day08のリトライおよびフォールバック処理
+    Day09の評価基盤との連携
+    出典（Sources）の表示
+    エラーハンドリング実装
+    最終課題のスケルトン完成
+    docs配下の設計資料作成
+
 - 残っていること：
+    LangGraphライブラリを利用した本格的な状態遷移への改善
+    RAG検索精度の向上
+    Tool Callingの機能拡張
+    評価ケースの追加
+    回答品質向上のためのプロンプト改善

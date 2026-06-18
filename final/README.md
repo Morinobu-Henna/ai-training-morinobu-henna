@@ -94,6 +94,8 @@ streamlit run final/chat_ui.py
 
 ブラウザでチャットしながら動作確認できるよう、Streamlitの画面を用意しています。
 
+＊リンク先`http://localhost:8501`がFailed to Load Page ERR_CONNECTION_REFUSED (-102) になっているため未確認
+
 - 起動：
   - `streamlit run final/chat_ui.py`
 - 備考：
@@ -143,9 +145,9 @@ streamlit run final/chat_ui.py
 
 利用した公開データについて、以下を記載してください。
 
-- データ名
-- URL
-- ライセンス
+- データ名：japan.txt
+- URL：ローカルファイル（day05/data/japan.txt）
+- ライセンス：研修用サンプルデータ
 
 ---
 
